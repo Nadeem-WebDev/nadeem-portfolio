@@ -7,15 +7,15 @@ import ProjectCard from "./ProjectCard.jsx";
 // `category` decides which filter tab a project shows up under.
 const projects = [
   {
-    title: "Clinix OPD System",
+    title: "ClinOPD",
     category: "Full-Stack",
     description:
       "Multi-tenant clinic management CRM with patient records, appointments, a live OPD queue, digital prescriptions, billing and role-based access.",
     tags: ["React.js", "Node.js", "Express.js", "MongoDB", "Tailwind CSS", "JWT", "Cloudinary"],
     metric: "Full-Stack SaaS",
     image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=800&h=400&auto=format&fit=crop",
-    liveUrl: "https://clinix-jywo.onrender.com/",
-    githubUrl: "https://github.com/Nadeem-WebDev/clinix",
+    liveUrl: "https://clinopd.onrender.com/",
+    githubUrl: "https://github.com/Nadeem-WebDev/clinOPD",
   },
   {
     title: "Salon Appointment Booking",

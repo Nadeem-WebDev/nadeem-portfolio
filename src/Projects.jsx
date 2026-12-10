@@ -81,13 +81,7 @@ export default function Projects() {
   const shown = filter === "All" ? projects : projects.filter((p) => p.category === filter);
 
   return (
-    <section id="projects" className="relative py-20 md:py-24 px-4 bg-slate-50 dark:bg-black overflow-hidden">
-      {/* Background glows */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-purple-600 rounded-full blur-[150px] opacity-10" />
-        <div className="absolute bottom-1/4 left-1/4 w-96 h-96 bg-blue-600 rounded-full blur-[150px] opacity-10" />
-      </div>
-
+    <section id="projects" className="relative py-20 md:py-24 px-4 bg-[#F5F3EF] dark:bg-[#1D1B18] overflow-hidden">
       <div className="relative z-10 max-w-7xl mx-auto">
         {/* Section Header */}
         <motion.div
@@ -98,12 +92,12 @@ export default function Projects() {
           viewport={{ once: true }}
         >
           <div className="flex items-center space-x-3 mb-3">
-            <Code className="text-blue-600 dark:text-blue-400 w-7 h-7 md:w-8 md:h-8 flex-shrink-0" />
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-wide text-slate-900 dark:text-white">
+            <Code className="text-[#1D1B18] dark:text-[#E5E3DD] w-7 h-7 md:w-8 md:h-8 flex-shrink-0" />
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-wide bg-gradient-to-r from-[#8A847A] via-[#1D1B18] to-[#6E685F] dark:from-[#8F897F] dark:via-[#FFFFFF] dark:to-[#756F66] bg-clip-text text-transparent">
               Featured Projects
             </h2>
           </div>
-          <p className="text-slate-600 dark:text-gray-400 max-w-xl">
+          <p className="text-[#1D1B18]/70 dark:text-[#B8B2A8] max-w-xl">
             Real-world apps I've designed, built and shipped, from full-stack
             platforms to polished frontends.
           </p>
@@ -114,7 +108,7 @@ export default function Projects() {
           <div
             role="tablist"
             aria-label="Filter projects"
-            className="inline-flex p-1.5 gap-1 rounded-full bg-white/70 dark:bg-white/[0.04] border border-slate-900/10 dark:border-white/10 backdrop-blur-xl shadow-lg"
+            className="inline-flex p-1.5 gap-1 rounded-full bg-[#FFFFFF]/80 dark:bg-[#26231F]/80 border border-[#1D1B18]/10 dark:border-[#E5E3DD]/15 backdrop-blur-xl shadow-lg"
           >
             {filters.map((name) => {
               const isActive = filter === name;
@@ -129,18 +123,18 @@ export default function Projects() {
                   className={`relative isolate px-4 sm:px-5 py-2 rounded-full text-sm font-semibold transition-colors duration-300 ${
                     isActive
                       ? "text-white"
-                      : "text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white"
+                      : "text-[#1D1B18]/70 dark:text-[#B8B2A8] hover:text-[#1D1B18] dark:hover:text-[#F5F3EF]"
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="project-filter-pill"
-                      className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_4px_14px_-4px_rgba(99,102,241,0.6)]"
+                      className="absolute inset-0 -z-10 rounded-full bg-[#E05260] shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_4px_14px_-4px_rgba(224,82,96,0.55)]"
                       transition={{ type: "spring", stiffness: 260, damping: 28 }}
                     />
                   )}
                   {name}
-                  <span className={`ml-1.5 text-xs ${isActive ? "text-white/70" : "opacity-60"}`}>
+                  <span className={`ml-1.5 text-xs ${isActive ? "text-white/75" : "opacity-60"}`}>
                     {count}
                   </span>
                 </button>

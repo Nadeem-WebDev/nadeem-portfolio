@@ -22,7 +22,7 @@
   }
   
   body {
-    @apply bg-slate-50 text-slate-900 dark:bg-black dark:text-white;
+    @apply bg-[#F5F3EF] text-[#1D1B18] dark:bg-[#1D1B18] dark:text-[#F5F3EF];
   }
 }
 
@@ -47,19 +47,19 @@
 
 /* Faint hexagon pattern. `fixed` keeps it lined up with the glow layer below. */
 .hex-grid {
-  background-image: url("data:image/svg+xml,%3Csvg width='60' height='103.92304845413264' viewBox='0 0 60 103.92304845413264' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 103.92304845413264L0 86.60254037844386V51.96152422706632L30 34.64101615137754L60 51.96152422706632V86.60254037844386Z' fill='none' stroke='rgba(15,23,42,0.07)' stroke-width='1'/%3E%3Cpath d='M0 34.64101615137754L30 17.32050807568877L60 34.64101615137754' fill='none' stroke='rgba(15,23,42,0.07)' stroke-width='1'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='103.92304845413264' viewBox='0 0 60 103.92304845413264' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 103.92304845413264L0 86.60254037844386V51.96152422706632L30 34.64101615137754L60 51.96152422706632V86.60254037844386Z' fill='none' stroke='rgba(29,27,24,0.065)' stroke-width='1'/%3E%3Cpath d='M0 34.64101615137754L30 17.32050807568877L60 34.64101615137754' fill='none' stroke='rgba(29,27,24,0.065)' stroke-width='1'/%3E%3C/svg%3E");
   background-attachment: fixed;
 }
 
 /* SVG data URIs can't read CSS variables, so each theme gets its own pattern */
 .dark .hex-grid {
-  background-image: url("data:image/svg+xml,%3Csvg width='60' height='103.92304845413264' viewBox='0 0 60 103.92304845413264' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 103.92304845413264L0 86.60254037844386V51.96152422706632L30 34.64101615137754L60 51.96152422706632V86.60254037844386Z' fill='none' stroke='rgba(255,255,255,0.05)' stroke-width='1'/%3E%3Cpath d='M0 34.64101615137754L30 17.32050807568877L60 34.64101615137754' fill='none' stroke='rgba(255,255,255,0.05)' stroke-width='1'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='103.92304845413264' viewBox='0 0 60 103.92304845413264' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 103.92304845413264L0 86.60254037844386V51.96152422706632L30 34.64101615137754L60 51.96152422706632V86.60254037844386Z' fill='none' stroke='rgba(184,178,168,0.065)' stroke-width='1'/%3E%3Cpath d='M0 34.64101615137754L30 17.32050807568877L60 34.64101615137754' fill='none' stroke='rgba(184,178,168,0.065)' stroke-width='1'/%3E%3C/svg%3E");
 }
 
-/* The same hexagons drawn in blue, shown only in a soft circle around the mouse.
+/* The same hexagons drawn in glowy silver/charcoal, shown only in a soft circle around the mouse.
    --hex-x / --hex-y are set by trackHexGlow in Hero.jsx. */
 .hex-grid-glow {
-  background-image: url("data:image/svg+xml,%3Csvg width='60' height='103.92304845413264' viewBox='0 0 60 103.92304845413264' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 103.92304845413264L0 86.60254037844386V51.96152422706632L30 34.64101615137754L60 51.96152422706632V86.60254037844386Z' fill='none' stroke='rgba(37,99,235,0.55)' stroke-width='1.5'/%3E%3Cpath d='M0 34.64101615137754L30 17.32050807568877L60 34.64101615137754' fill='none' stroke='rgba(37,99,235,0.55)' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='103.92304845413264' viewBox='0 0 60 103.92304845413264' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 103.92304845413264L0 86.60254037844386V51.96152422706632L30 34.64101615137754L60 51.96152422706632V86.60254037844386Z' fill='none' stroke='rgba(29,27,24,0.32)' stroke-width='1.5'/%3E%3Cpath d='M0 34.64101615137754L30 17.32050807568877L60 34.64101615137754' fill='none' stroke='rgba(29,27,24,0.32)' stroke-width='1.5'/%3E%3C/svg%3E");
   background-attachment: fixed;
   --hex-mask: radial-gradient(
     circle 240px at var(--hex-x, -999px) var(--hex-y, -999px),
@@ -72,7 +72,7 @@
 }
 
 .dark .hex-grid-glow {
-  background-image: url("data:image/svg+xml,%3Csvg width='60' height='103.92304845413264' viewBox='0 0 60 103.92304845413264' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 103.92304845413264L0 86.60254037844386V51.96152422706632L30 34.64101615137754L60 51.96152422706632V86.60254037844386Z' fill='none' stroke='rgba(96,165,250,0.7)' stroke-width='1.5'/%3E%3Cpath d='M0 34.64101615137754L30 17.32050807568877L60 34.64101615137754' fill='none' stroke='rgba(96,165,250,0.7)' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='103.92304845413264' viewBox='0 0 60 103.92304845413264' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 103.92304845413264L0 86.60254037844386V51.96152422706632L30 34.64101615137754L60 51.96152422706632V86.60254037844386Z' fill='none' stroke='rgba(245,244,240,0.52)' stroke-width='1.5'/%3E%3Cpath d='M0 34.64101615137754L30 17.32050807568877L60 34.64101615137754' fill='none' stroke='rgba(245,244,240,0.52)' stroke-width='1.5'/%3E%3C/svg%3E");
 }
 
 @keyframes fadeIn {
@@ -111,35 +111,36 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9; /* slate-100 */
+  background: #F5F3EF;
 }
 .dark ::-webkit-scrollbar-track {
-  background: #000;
+  background: #1D1B18;
 }
 
-/* Gradient thumb; the border (same colour as the track) makes it look inset */
+/* Brushed silver thumb; the border (same colour as the track) makes it look inset */
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #3b82f6, #a855f7, #ec4899);
+  background: linear-gradient(to bottom, #8A847A, #6E685F);
   border-radius: 999px;
-  border: 2px solid #f1f5f9;
+  border: 2px solid #F5F3EF;
 }
 .dark ::-webkit-scrollbar-thumb {
-  border-color: #000;
+  background: linear-gradient(to bottom, #B8B2A8, #756F66);
+  border-color: #1D1B18;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(to bottom, #60a5fa, #c084fc, #f472b6);
+  background: linear-gradient(to bottom, #E96D79, #E05260);
 }
 
-/* Firefox can't show gradients in scrollbars, so it gets a solid purple one.
+/* Firefox can't show gradients in scrollbars, so it gets a solid silver one.
    (Only for Firefox: in Chrome, scrollbar-color would switch off the gradient above.) */
 @supports (-moz-appearance: none) {
   html {
     scrollbar-width: thin;
-    scrollbar-color: #8b5cf6 #f1f5f9;
+    scrollbar-color: #8A847A #F5F3EF;
   }
   html.dark {
-    scrollbar-color: #8b5cf6 #000;
+    scrollbar-color: #B8B2A8 #1D1B18;
   }
 }
 
@@ -152,9 +153,12 @@ main > section + section::before {
   transform: translateX(-50%);
   width: min(80%, 64rem);
   height: 1px;
-  background: linear-gradient(to right, transparent, rgba(59, 130, 246, 0.35), rgba(168, 85, 247, 0.35), transparent);
+  background: linear-gradient(to right, transparent, rgba(29, 27, 24, 0.14), transparent);
   pointer-events: none;
   z-index: 1;
+}
+.dark main > section + section::before {
+  background: linear-gradient(to right, transparent, rgba(229, 227, 221, 0.2), transparent);
 }
 
 /* ---------- Custom cursor (see CustomCursor.jsx) ---------- */
@@ -201,35 +205,38 @@ html.has-custom-cursor :is(input:not([type="submit"]):not([type="checkbox"]):not
 .cursor-dot {
   width: 8px;
   height: 8px;
-  background: linear-gradient(135deg, #3b82f6, #a855f7);
-  box-shadow: 0 0 10px rgba(139, 92, 246, 0.6);
+  background: #E05260;
+  box-shadow: 0 0 10px rgba(224, 82, 96, 0.55);
+}
+.dark .cursor-dot {
+  background: linear-gradient(135deg, #ffffff, #E05260);
+  box-shadow: 0 0 10px rgba(229, 227, 221, 0.5);
 }
 
 .cursor-ring {
   width: 36px;
   height: 36px;
-  border: 1.5px solid rgba(124, 58, 237, 0.55); /* purple, readable on light */
+  border: 1.5px solid rgba(29, 27, 24, 0.45);
 }
 .dark .cursor-ring {
-  border-color: rgba(167, 139, 250, 0.6);
+  border-color: rgba(229, 227, 221, 0.5);
 }
 
 /* Over links and buttons: the ring grows and fills softly, the dot shrinks.
-   White line + purple outline/glow so it stays visible on white glass
-   buttons and on the purple gradient buttons alike. */
+   White line + #E05260 outline/glow so it stays visible across surfaces. */
 .cursor-root[data-hover="true"] .cursor-ring,
 .dark .cursor-root[data-hover="true"] .cursor-ring {
   width: 56px;
   height: 56px;
-  background-color: rgba(139, 92, 246, 0.12);
+  background-color: rgba(224, 82, 96, 0.12);
   border-color: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 0 0 1.5px rgba(139, 92, 246, 0.7), 0 0 18px rgba(139, 92, 246, 0.45);
+  box-shadow: 0 0 0 1.5px rgba(224, 82, 96, 0.7), 0 0 18px rgba(224, 82, 96, 0.4);
 }
 .cursor-root[data-hover="true"] .cursor-dot {
   width: 6px;
   height: 6px;
   background: #fff;
-  box-shadow: 0 0 0 1.5px rgba(139, 92, 246, 0.8);
+  box-shadow: 0 0 0 1.5px rgba(224, 82, 96, 0.8);
 }
 
 /* While the mouse button is pressed */
@@ -237,14 +244,12 @@ html.has-custom-cursor :is(input:not([type="submit"]):not([type="checkbox"]):not
   scale: 0.8;
 }
 
-/* ---------- Hero name: light sweeping across the gradient text ---------- */
+/* ---------- Hero name: light sweeping across glowy silver text ---------- */
 
-/* Two background layers clipped to the text: a moving white shine on top of
-   the blue → purple → pink gradient. Only the shine layer moves. */
 .name-shine {
   background-image:
-    linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.9) 50%, transparent 65%),
-    linear-gradient(to right, #60a5fa, #a855f7, #ec4899);
+    linear-gradient(110deg, transparent 36%, rgba(255, 255, 255, 0.95) 50%, transparent 64%),
+    linear-gradient(to right, #8A847A 0%, #1D1B18 45%, #6E685F 100%);
   background-size: 250% 100%, 100% 100%;
   background-repeat: no-repeat;
   background-position: 150% 0, 0 0;
@@ -253,6 +258,12 @@ html.has-custom-cursor :is(input:not([type="submit"]):not([type="checkbox"]):not
   -webkit-text-fill-color: transparent;
   color: transparent;
   animation: name-shine 4s ease-in-out infinite;
+}
+
+.dark .name-shine {
+  background-image:
+    linear-gradient(110deg, transparent 36%, rgba(255, 255, 255, 1) 50%, transparent 64%),
+    linear-gradient(to right, #8F897F 0%, #FFFFFF 45%, #756F66 100%);
 }
 
 @keyframes name-shine {

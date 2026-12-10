@@ -26,12 +26,12 @@ const fadeEnds = {
 
 export default function Footer() {
   return (
-    <footer className="relative bg-slate-50 dark:bg-black overflow-hidden">
-      {/* Gradient line along the top, with a soft glow under it */}
+    <footer className="relative bg-[#F5F3EF] dark:bg-[#1D1B18] overflow-hidden">
+      {/* Metallic silver line along the top, with a soft glow under it */}
       {/* (tall enough that the blurred glow fades out before the box's bottom edge) */}
       <div className="absolute top-0 inset-x-0 h-32 pointer-events-none" style={fadeEnds}>
-        <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500" />
-        <div className="absolute top-0 inset-x-1/4 h-8 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 opacity-0 dark:opacity-20 blur-2xl" />
+        <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-[#8A847A] via-[#1D1B18]/40 to-[#6E685F] dark:from-[#8F897F] dark:via-[#E5E3DD]/70 dark:to-[#756F66]" />
+        <div className="absolute top-0 inset-x-1/4 h-8 bg-gradient-to-r from-[#8F897F] via-[#E5E3DD] to-[#756F66] opacity-0 dark:opacity-15 blur-2xl" />
       </div>
 
       {/* Extra bottom padding keeps the last row clear of the floating WhatsApp button */}
@@ -41,17 +41,17 @@ export default function Footer() {
           <div className="md:col-span-5">
             <a
               href="#home"
-              className="inline-block text-3xl font-extrabold tracking-widest bg-gradient-to-r from-blue-500 to-pink-500 bg-clip-text text-transparent"
+              className="inline-block text-3xl font-extrabold tracking-widest bg-gradient-to-r from-[#8A847A] via-[#1D1B18] to-[#6E685F] dark:from-[#8F897F] dark:via-[#FFFFFF] dark:to-[#756F66] bg-clip-text text-transparent"
             >
               SNA.
             </a>
-            <p className="mt-4 max-w-sm text-slate-600 dark:text-gray-400 leading-relaxed">
+            <p className="mt-4 max-w-sm text-[#1D1B18]/70 dark:text-[#B8B2A8] leading-relaxed">
               Full Stack Developer building fast, secure and user-friendly web
               apps, from frontend to database.
             </p>
             <a
               href="#contact"
-              className="group mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-purple-600 shadow-lg shadow-blue-500/20 hover:shadow-blue-500/40 hover:-translate-y-0.5 active:scale-95 transition-all duration-300"
+              className="group mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-[#E05260] hover:bg-[#E96D79] shadow-lg shadow-[#E05260]/25 hover:shadow-[#E05260]/40 hover:-translate-y-0.5 active:scale-95 transition-all duration-300"
             >
               Let's talk
               <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform duration-300" />
@@ -60,7 +60,7 @@ export default function Footer() {
 
           {/* Quick links */}
           <nav aria-label="Footer" className="md:col-span-4">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-900 dark:text-white mb-4">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-[#1D1B18] dark:text-[#F5F3EF] mb-4">
               Quick Links
             </h3>
             <ul className="grid grid-cols-2 gap-x-6 gap-y-3">
@@ -68,7 +68,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="group inline-flex items-center gap-2 text-slate-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200"
+                    className="group inline-flex items-center gap-2 text-[#1D1B18]/70 dark:text-[#B8B2A8] hover:text-[#E05260] transition-colors duration-200"
                   >
                     {/* Small bar that grows on hover */}
                     <span className="h-px w-2 bg-current opacity-50 group-hover:w-4 group-hover:opacity-100 transition-all duration-300" />
@@ -81,7 +81,7 @@ export default function Footer() {
 
           {/* Socials */}
           <div className="md:col-span-3">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-900 dark:text-white mb-4">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-[#1D1B18] dark:text-[#F5F3EF] mb-4">
               Connect
             </h3>
             <div className="flex flex-wrap gap-3">
@@ -90,10 +90,10 @@ export default function Footer() {
                   key={social.label}
                   href={social.href}
                   target={social.href.startsWith("mailto:") ? undefined : "_blank"}
-                  rel="noopener noreferrer"
+                  rel={social.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
                   aria-label={social.label}
                   title={social.label}
-                  className="w-11 h-11 flex items-center justify-center rounded-xl bg-white dark:bg-white/5 border border-slate-900/10 dark:border-white/10 text-slate-600 dark:text-gray-400 hover:text-white hover:border-transparent hover:bg-gradient-to-br hover:from-blue-600 hover:to-purple-600 hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-500/30 transition-all duration-300"
+                  className="w-11 h-11 flex items-center justify-center rounded-xl bg-[#FFFFFF] dark:bg-[#26231F] border border-[#1D1B18]/12 dark:border-[#E5E3DD]/15 text-[#1D1B18]/75 dark:text-[#B8B2A8] hover:text-white hover:border-transparent hover:bg-[#E05260] hover:-translate-y-1 hover:shadow-lg hover:shadow-[#E05260]/30 transition-all duration-300"
                 >
                   <social.icon size={18} />
                 </a>
@@ -103,8 +103,8 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="pt-6 border-t border-slate-900/10 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-slate-500 dark:text-gray-500 text-center sm:text-left">
+        <div className="pt-6 border-t border-[#1D1B18]/10 dark:border-[#E5E3DD]/12 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-sm text-[#6E685F] dark:text-[#8F897F] text-center sm:text-left">
             © {new Date().getFullYear()} SNA. All rights reserved.
           </p>
 
@@ -113,7 +113,7 @@ export default function Footer() {
             <VisitCounter />
             <a
               href="#home"
-              className="group inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900/5 dark:bg-white/5 border border-slate-900/10 dark:border-white/10 text-slate-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-500/40 transition-colors duration-200"
+              className="group inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#FFFFFF] dark:bg-[#26231F] border border-[#1D1B18]/12 dark:border-[#E5E3DD]/15 text-[#1D1B18]/75 dark:text-[#B8B2A8] hover:text-[#E05260] hover:border-[#E05260]/40 transition-colors duration-200"
             >
               Back to top
               <ArrowUp size={14} className="group-hover:-translate-y-0.5 transition-transform duration-200" />

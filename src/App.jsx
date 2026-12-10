@@ -44,7 +44,7 @@ function App() {
   }, [isMenuOpen, isLoading]);
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-black text-slate-900 dark:text-white">
+    <div className="min-h-screen bg-[#F5F3EF] dark:bg-[#1D1B18] text-[#1D1B18] dark:text-[#F5F3EF]">
       {/* Custom mouse cursor (desktop mice only) */}
       <CustomCursor />
 

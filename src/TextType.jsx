@@ -39,7 +39,7 @@ export default function TextType({ texts, typingSpeed = 90, erasingSpeed = 45, d
       <motion.span
         animate={{ opacity: [1, 0] }}
         transition={{ repeat: Infinity, duration: 0.8 }}
-        className="inline-block w-[2px] h-[1.1em] ml-1 bg-blue-500"
+        className="inline-block w-[2px] h-[1.1em] ml-1 bg-[#1D1B18] dark:bg-[#E5E3DD]"
       />
     </span>
   );

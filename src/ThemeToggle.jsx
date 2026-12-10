@@ -22,7 +22,7 @@ export default function ThemeToggle() {
       title={label}
       whileHover={{ scale: 1.1 }}
       whileTap={{ scale: 0.9 }}
-      className="w-11 h-11 flex items-center justify-center rounded-full bg-blue-500/10 hover:bg-blue-500/20 text-blue-600 dark:text-blue-400 overflow-hidden transition-colors duration-300"
+      className="w-11 h-11 flex items-center justify-center rounded-full bg-[#1D1B18]/5 dark:bg-[#E5E3DD]/10 hover:bg-[#1D1B18]/10 dark:hover:bg-[#E5E3DD]/20 text-[#1D1B18] dark:text-[#E5E3DD] overflow-hidden transition-colors duration-300"
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span

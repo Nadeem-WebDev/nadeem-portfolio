@@ -8,7 +8,8 @@ import {
 } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import ThemeToggle from "./ThemeToggle.jsx";
-import resume from "./certificates/Nadeem_Resume.pdf";
+
+const RESUME_URL = "https://drive.google.com/file/d/10XHY-_dwLWcUx6HdFuH8gSjK-fEAgHBJ";
 
 // Used by both the desktop navbar and the mobile side menu
 const navLinks = [
@@ -18,7 +19,7 @@ const navLinks = [
   { href: "#projects", label: "Projects" },
   { href: "#skills", label: "Skills" },
   { href: "#contact", label: "Contact" },
-  { href: resume, label: "Resume" },
+  { href: RESUME_URL, label: "Resume" },
 ];
 
 // Section ids the navbar can highlight (the resume link isn't a section)
@@ -26,9 +27,10 @@ const sectionIds = navLinks
   .filter(({ href }) => href.startsWith("#"))
   .map(({ href }) => href.slice(1));
 
-// PDF links (the resume) open in a new tab
+// External links (like the resume) open in a new tab
+const isExternal = (href) => !href.startsWith("#");
 const linkTarget = (href) =>
-  href.includes(".pdf") ? { target: "_blank", rel: "noopener noreferrer" } : {};
+  isExternal(href) ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
 // Returns the id of the section currently being read: the last section whose
 // top has scrolled past 35% of the screen height
@@ -102,10 +104,10 @@ export default function Navbar({ isMenuOpen, setIsMenuOpen }) {
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 w-full z-50 backdrop-blur-md border-b border-slate-900/10 dark:border-white/10 transition-[background-color,box-shadow] duration-300 ${
+        className={`fixed top-0 left-0 w-full z-50 backdrop-blur-md border-b border-[#1D1B18]/10 dark:border-[#E5E3DD]/12 transition-[background-color,box-shadow] duration-300 ${
           scrolled
-            ? "bg-slate-50/90 dark:bg-black/90 shadow-lg"
-            : "bg-slate-50/70 dark:bg-black/70 shadow-md"
+            ? "bg-[#F5F3EF]/90 dark:bg-[#1D1B18]/90 shadow-lg"
+            : "bg-[#F5F3EF]/75 dark:bg-[#1D1B18]/75 shadow-md"
         }`}
       >
         <div
@@ -117,7 +119,7 @@ export default function Navbar({ isMenuOpen, setIsMenuOpen }) {
           <a
             href="#home"
             aria-label="Back to top"
-            className="text-2xl md:text-3xl font-extrabold tracking-widest bg-gradient-to-r from-blue-500 to-pink-500 bg-clip-text text-transparent hover:scale-105 transition-transform duration-300"
+            className="text-2xl md:text-3xl font-extrabold tracking-widest bg-gradient-to-r from-[#1D1B18] to-[#5E5A53] dark:from-[#FFFFFF] dark:via-[#E5E3DD] dark:to-[#B8B2A8] bg-clip-text text-transparent hover:scale-105 transition-transform duration-300"
           >
             SNA.
           </a>
@@ -134,22 +136,21 @@ export default function Navbar({ isMenuOpen, setIsMenuOpen }) {
                   aria-current={isActive ? "true" : undefined}
                   className={`relative isolate px-3 py-1.5 rounded-full text-sm font-medium tracking-wide transition-colors duration-300 ${
                     isActive
-                      ? "text-blue-700 dark:text-white"
-                      : "text-slate-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400"
+                      ? "text-[#1D1B18] dark:text-[#FFFFFF]"
+                      : "text-[#1D1B18]/70 dark:text-[#B8B2A8] hover:text-[#1D1B18] dark:hover:text-[#F5F4F0]"
                   }`}
                 >
                   {isActive && (
-                    // Frosted-glass pill: a soft top-to-bottom sheen, blur behind it,
-                    // a bright edge along the top and a faint blue/purple glow
+                    // Frosted-glass pill: glowy silver top bevel on smoked #1D1B18
                     <motion.span
                       layoutId="nav-active-pill"
-                      className="absolute inset-0 -z-10 rounded-full backdrop-blur-md bg-gradient-to-b from-white/90 to-blue-50/60 dark:from-white/[0.16] dark:to-white/[0.04] border border-blue-500/20 dark:border-white/[0.12] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_4px_14px_-4px_rgba(59,130,246,0.35)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_4px_16px_-4px_rgba(139,92,246,0.45)]"
+                      className="absolute inset-0 -z-10 rounded-full backdrop-blur-md bg-gradient-to-b from-[#FFFFFF]/95 to-[#E6E3DC]/85 dark:from-[#F5F4F0]/[0.20] dark:to-[#1D1B18]/65 border border-[#1D1B18]/12 dark:border-[#E5E3DD]/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_4px_14px_-4px_rgba(29,27,24,0.12)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.32),0_4px_18px_-4px_rgba(229,227,221,0.18)]"
                       transition={{ type: "spring", stiffness: 260, damping: 28, mass: 0.9 }}
                     />
                   )}
                   <span className="inline-flex items-center gap-0.5">
                     {label}
-                    {href.includes(".pdf") && <ArrowUpRight size={14} />}
+                    {isExternal(href) && <ArrowUpRight size={14} />}
                   </span>
                 </a>
               );
@@ -160,10 +161,10 @@ export default function Navbar({ isMenuOpen, setIsMenuOpen }) {
             {/* Dark/light mode switch */}
             <ThemeToggle />
 
-            {/* Hire Me Button */}
+            {/* Hire Me Button (#E05260 tertiary accent reserved for buttons) */}
             <a
               href="#contact"
-              className="hidden md:inline-block px-4 py-2 text-sm rounded-full font-semibold text-white bg-gradient-to-r from-blue-500 to-pink-500 shadow-md shadow-blue-500/20 hover:shadow-lg hover:shadow-pink-500/30 hover:scale-105 active:scale-95 transition-all duration-300"
+              className="hidden md:inline-block px-4 py-2 text-sm rounded-full font-semibold text-white bg-[#E05260] hover:bg-[#E96D79] shadow-md shadow-[#E05260]/25 hover:shadow-lg hover:shadow-[#E05260]/40 hover:scale-105 active:scale-95 transition-all duration-300"
             >
               Hire Me
             </a>
@@ -174,7 +175,7 @@ export default function Navbar({ isMenuOpen, setIsMenuOpen }) {
               aria-label={isMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={isMenuOpen}
               whileTap={{ scale: 0.9 }}
-              className="md:hidden p-3 bg-blue-500/10 hover:bg-blue-500/20 rounded-full transition-colors duration-300"
+              className="md:hidden p-3 bg-[#1D1B18]/5 dark:bg-[#E5E3DD]/10 hover:bg-[#1D1B18]/10 dark:hover:bg-[#E5E3DD]/20 rounded-full transition-colors duration-300"
             >
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
@@ -186,9 +187,9 @@ export default function Navbar({ isMenuOpen, setIsMenuOpen }) {
                   className="flex"
                 >
                   {isMenuOpen ? (
-                    <X size={26} className="text-blue-600 dark:text-blue-400" />
+                    <X size={26} className="text-[#1D1B18] dark:text-[#E5E3DD]" />
                   ) : (
-                    <Menu size={26} className="text-blue-600 dark:text-blue-400" />
+                    <Menu size={26} className="text-[#1D1B18] dark:text-[#E5E3DD]" />
                   )}
                 </motion.span>
               </AnimatePresence>
@@ -199,7 +200,7 @@ export default function Navbar({ isMenuOpen, setIsMenuOpen }) {
         {/* Scroll progress bar */}
         <motion.div
           style={{ scaleX: progress }}
-          className="absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500"
+          className="absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-gradient-to-r from-[#1D1B18] to-[#B8B2A8] dark:from-[#B8B2A8] dark:via-[#E5E3DD] dark:to-[#FFFFFF]"
         />
       </nav>
 
@@ -224,14 +225,14 @@ export default function Navbar({ isMenuOpen, setIsMenuOpen }) {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", stiffness: 300, damping: 32 }}
-              className="md:hidden fixed top-0 right-0 h-full w-80 max-w-[85vw] z-[60] bg-slate-50 dark:bg-black border-l border-slate-900/10 dark:border-white/10 shadow-2xl"
+              className="md:hidden fixed top-0 right-0 h-full w-80 max-w-[85vw] z-[60] bg-[#F5F3EF] dark:bg-[#1D1B18] border-l border-[#1D1B18]/10 dark:border-[#E5E3DD]/15 shadow-2xl"
             >
               <div className="flex flex-col h-full p-8">
                 <div className="flex justify-end mb-8">
                   <button
                     onClick={() => setIsMenuOpen(false)}
                     aria-label="Close menu"
-                    className="p-2 hover:bg-slate-900/5 dark:hover:bg-white/5 rounded-full"
+                    className="p-2 hover:bg-[#1D1B18]/5 dark:hover:bg-[#E5E3DD]/10 rounded-full"
                   >
                     <X size={24} />
                   </button>
@@ -258,12 +259,12 @@ export default function Navbar({ isMenuOpen, setIsMenuOpen }) {
                         }}
                         className={`flex items-center justify-between px-4 py-3 rounded-xl text-lg tracking-wide border-l-4 transition-colors duration-300 ${
                           isActive
-                            ? "border-blue-500 bg-blue-500/10 text-blue-700 dark:text-blue-300 font-semibold"
-                            : "border-transparent hover:bg-slate-900/5 dark:hover:bg-white/5 hover:text-blue-600 dark:hover:text-blue-400"
+                            ? "border-[#1D1B18] dark:border-[#E5E3DD] bg-[#1D1B18]/10 dark:bg-[#E5E3DD]/15 text-[#1D1B18] dark:text-[#FFFFFF] font-semibold"
+                            : "border-transparent hover:bg-[#1D1B18]/5 dark:hover:bg-[#E5E3DD]/10 hover:text-[#1D1B18] dark:hover:text-[#F5F4F0]"
                         }`}
                       >
                         {label}
-                        {href.includes(".pdf") && <ArrowUpRight size={18} />}
+                        {isExternal(href) && <ArrowUpRight size={18} />}
                       </motion.a>
                     );
                   })}

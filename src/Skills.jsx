@@ -91,18 +91,18 @@ const tileItem = {
   visible: { opacity: 1, y: 0, scale: 1 },
 };
 
+const trackGlow = (e) => {
+  const rect = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+  e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);
+};
+
 export default function Skills() {
   return (
     <section
       id="skills"
-      className="relative py-24 px-4 md:px-6 bg-gradient-to-b from-slate-50 via-slate-100 to-slate-50 dark:from-black dark:via-gray-900 dark:to-black overflow-hidden"
+      className="relative py-20 md:py-24 px-4 md:px-6 bg-[#F5F3EF] dark:bg-[#1D1B18] overflow-hidden"
     >
-      {/* Background glows */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-80 h-80 bg-pink-500 rounded-full blur-[150px] opacity-10 dark:opacity-20" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-600 rounded-full blur-[150px] opacity-10 dark:opacity-20" />
-      </div>
-
       <div className="relative z-10 max-w-6xl mx-auto">
         {/* Section Header */}
         <motion.div
@@ -113,12 +113,12 @@ export default function Skills() {
           viewport={{ once: true }}
         >
           <div className="flex items-center space-x-3 mb-3">
-            <Cpu className="text-blue-600 dark:text-blue-400" size={32} />
-            <h2 className="text-4xl md:text-5xl font-extrabold tracking-wide text-slate-900 dark:text-white">
+            <Cpu className="text-[#1D1B18] dark:text-[#E5E3DD] w-7 h-7 md:w-8 md:h-8 flex-shrink-0" />
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-wide bg-gradient-to-r from-[#8A847A] via-[#1D1B18] to-[#6E685F] dark:from-[#8F897F] dark:via-[#FFFFFF] dark:to-[#756F66] bg-clip-text text-transparent">
               Skills
             </h2>
           </div>
-          <p className="text-slate-600 dark:text-gray-400 max-w-xl">
+          <p className="text-[#1D1B18]/70 dark:text-[#B8B2A8] max-w-xl">
             The technologies and tools I use to build modern, full-stack web
             applications.
           </p>
@@ -129,63 +129,83 @@ export default function Skills() {
           {skillGroups.map((group, groupIndex) => (
             <motion.div
               key={group.title}
+              onMouseMove={trackGlow}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: groupIndex * 0.1 }}
               viewport={{ once: true, amount: 0.2 }}
-              className="relative p-6 rounded-3xl bg-white/70 dark:bg-white/[0.03] border border-slate-900/10 dark:border-white/10 backdrop-blur-xl shadow-xl overflow-hidden"
+              className="group/card relative rounded-3xl p-px bg-[#1D1B18]/12 dark:bg-[#E5E3DD]/15 shadow-[0_12px_32px_-8px_rgba(29,27,24,0.08)] dark:shadow-[0_16px_40px_-10px_rgba(0,0,0,0.65)]"
             >
-              {/* Gradient line along the top edge that fades out at both ends,
-                  with a soft blurred glow of the same colours underneath */}
-              <div className="absolute top-0 inset-x-0 h-6 pointer-events-none" style={fadeEnds}>
-                <div className={`absolute top-0 inset-x-0 h-px bg-gradient-to-r ${group.gradient}`} />
-                <div className={`absolute top-0 inset-x-12 h-4 bg-gradient-to-r ${group.gradient} opacity-10 dark:opacity-25 blur-lg`} />
-              </div>
+              {/* 1px border glow under the mouse (light & dark) */}
+              <div
+                className="dark:hidden absolute inset-0 rounded-3xl opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 pointer-events-none"
+                style={{
+                  background:
+                    "radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(29,27,24,0.55), rgba(143,137,127,0.35) 35%, transparent 60%)",
+                }}
+              />
+              <div
+                className="hidden dark:block absolute inset-0 rounded-3xl opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 pointer-events-none"
+                style={{
+                  background:
+                    "radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.95), rgba(184,178,168,0.45) 35%, transparent 60%)",
+                }}
+              />
 
-              {/* Card header */}
-              <div className="flex items-center gap-3 mb-6">
-                <div className={`p-2.5 rounded-xl bg-gradient-to-br ${group.gradient} shadow-lg`}>
-                  <group.icon size={22} className="text-white" />
+              {/* Card body */}
+              <div className="relative h-full p-6 rounded-[calc(1.5rem-1px)] bg-gradient-to-b from-[#FFFFFF] to-[#EAE6DF] dark:from-[#26231F] dark:to-[#1D1B18] shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] overflow-hidden">
+                {/* Gradient line along the top edge that fades out at both ends,
+                    with a soft blurred glow of the same colours underneath */}
+                <div className="absolute top-0 inset-x-0 h-6 pointer-events-none" style={fadeEnds}>
+                  <div className={`absolute top-0 inset-x-0 h-px bg-gradient-to-r ${group.gradient}`} />
+                  <div className={`absolute top-0 inset-x-12 h-4 bg-gradient-to-r ${group.gradient} opacity-15 dark:opacity-25 blur-lg`} />
                 </div>
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white">
-                  {group.title}
-                </h3>
-              </div>
 
-              {/* Skill tiles */}
-              <motion.div
-                className="grid grid-cols-3 sm:grid-cols-5 gap-3"
-                variants={tileList}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.2 }}
-              >
-                {group.skills.map((skill) => (
-                  <motion.div
-                    key={skill.name}
-                    variants={tileItem}
-                    // The lift is done by framer-motion (not a Tailwind class) because
-                    // framer-motion controls this element's transform for the entrance animation
-                    whileHover={{ y: -4 }}
-                    className={`group relative flex flex-col items-center justify-center gap-2 p-3 rounded-2xl bg-slate-50 dark:bg-[#111111] border border-slate-900/10 dark:border-white/10 ${group.hoverBorder} hover:shadow-lg transition-[box-shadow,border-color] duration-300 overflow-hidden`}
-                  >
-                    {/* Glow in the category colour, shown on hover */}
-                    <div
-                      className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-                      style={{ background: `radial-gradient(circle at 50% 30%, ${group.glow}, transparent 70%)` }}
-                    />
-                    <img
-                      src={skill.icon}
-                      alt=""
-                      loading="lazy"
-                      className={`relative w-9 h-9 object-contain group-hover:scale-110 transition-transform duration-300 ${skill.logoClass || ""}`}
-                    />
-                    <span className="relative text-xs font-medium text-center leading-tight text-slate-700 dark:text-gray-300 group-hover:text-slate-900 dark:group-hover:text-white transition-colors">
-                      {skill.name}
-                    </span>
-                  </motion.div>
-                ))}
-              </motion.div>
+                {/* Card header */}
+                <div className="flex items-center gap-3 mb-6">
+                  <div className={`p-2.5 rounded-xl bg-gradient-to-br ${group.gradient} shadow-lg`}>
+                    <group.icon size={22} className="text-white" />
+                  </div>
+                  <h3 className="text-xl font-bold text-[#1D1B18] dark:text-[#F5F3EF]">
+                    {group.title}
+                  </h3>
+                </div>
+
+                {/* Skill tiles */}
+                <motion.div
+                  className="grid grid-cols-3 sm:grid-cols-5 gap-3"
+                  variants={tileList}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 0.2 }}
+                >
+                  {group.skills.map((skill) => (
+                    <motion.div
+                      key={skill.name}
+                      variants={tileItem}
+                      // The lift is done by framer-motion (not a Tailwind class) because
+                      // framer-motion controls this element's transform for the entrance animation
+                      whileHover={{ y: -4 }}
+                      className={`group relative flex flex-col items-center justify-center gap-2 p-3 rounded-2xl bg-[#F5F3EF] dark:bg-[#1D1B18]/85 border border-[#1D1B18]/12 dark:border-[#E5E3DD]/12 ${group.hoverBorder} hover:shadow-lg transition-[box-shadow,border-color] duration-300 overflow-hidden`}
+                    >
+                      {/* Glow in the category colour, shown on hover */}
+                      <div
+                        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+                        style={{ background: `radial-gradient(circle at 50% 30%, ${group.glow}, transparent 70%)` }}
+                      />
+                      <img
+                        src={skill.icon}
+                        alt=""
+                        loading="lazy"
+                        className={`relative w-9 h-9 object-contain group-hover:scale-110 transition-transform duration-300 ${skill.logoClass || ""}`}
+                      />
+                      <span className="relative text-xs font-medium text-center leading-tight text-[#1D1B18]/80 dark:text-[#B8B2A8] group-hover:text-[#1D1B18] dark:group-hover:text-[#F5F3EF] transition-colors">
+                        {skill.name}
+                      </span>
+                    </motion.div>
+                  ))}
+                </motion.div>
+              </div>
             </motion.div>
           ))}
         </div>

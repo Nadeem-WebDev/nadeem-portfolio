@@ -32,7 +32,7 @@ export default function WhatsAppButton() {
       </span>
 
       {/* Label that slides in on hover (mouse only) */}
-      <span className="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 dark:text-white bg-white/90 dark:bg-slate-900/90 border border-slate-900/10 dark:border-white/10 backdrop-blur-md shadow-xl opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
+      <span className="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-xl px-3 py-2 text-sm font-semibold text-[#1D1B18] dark:text-[#F5F3EF] bg-[#FFFFFF]/95 dark:bg-[#26231F]/95 border border-[#1D1B18]/12 dark:border-[#E5E3DD]/15 backdrop-blur-md shadow-xl opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
         Chat on WhatsApp
       </span>
     </motion.a>

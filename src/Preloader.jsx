@@ -51,30 +51,30 @@ export default function Preloader({ onComplete }) {
       aria-hidden="true"
     >
       {/* Left and right curtains */}
-      <div className="preloader-curtain absolute left-0 top-0 h-full w-1/2 bg-slate-50 dark:bg-black origin-left" />
-      <div className="preloader-curtain absolute right-0 top-0 h-full w-1/2 bg-slate-50 dark:bg-black origin-right" />
+      <div className="preloader-curtain absolute left-0 top-0 h-full w-1/2 bg-[#F5F3EF] dark:bg-[#1D1B18] origin-left" />
+      <div className="preloader-curtain absolute right-0 top-0 h-full w-1/2 bg-[#F5F3EF] dark:bg-[#1D1B18] origin-right" />
 
       {/* Counter, label and progress bar */}
       <div className="preloader-content relative z-10 flex flex-col items-center gap-8">
         <div className="relative">
-          <div className="text-7xl md:text-9xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500">
+          <div className="text-7xl md:text-9xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#8A847A] via-[#1D1B18] to-[#6E685F] dark:from-[#8F897F] dark:via-[#FFFFFF] dark:to-[#756F66]">
             {/* Fixed-width digits so the number doesn't jiggle while counting */}
             <span ref={percentRef} className="inline-block w-[3ch] text-right tabular-nums">
               0
             </span>
             %
           </div>
-          {/* Soft glow behind the number */}
-          <div className="absolute inset-0 -z-10 blur-3xl bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 opacity-20" />
+          {/* Soft silver glow behind the number */}
+          <div className="absolute inset-0 -z-10 blur-3xl bg-gradient-to-r from-[#8A847A] via-[#B8B2A8] to-[#6E685F] opacity-15" />
         </div>
 
-        <p className="text-sm md:text-base font-mono tracking-widest uppercase text-slate-500 dark:text-gray-400 animate-pulse">
+        <p className="text-sm md:text-base font-mono tracking-widest uppercase text-[#6E685F] dark:text-[#B8B2A8] animate-pulse">
           Loading Portfolio
         </p>
 
-        <div className="w-64 h-1 rounded-full overflow-hidden bg-slate-900/10 dark:bg-white/10">
+        <div className="w-64 h-1 rounded-full overflow-hidden bg-[#1D1B18]/10 dark:bg-[#E5E3DD]/15">
           <div
-            className="preloader-bar h-full origin-left bg-gradient-to-r from-blue-500 to-purple-500"
+            className="preloader-bar h-full origin-left bg-gradient-to-r from-[#E05260] via-[#E96D79] to-[#E5E3DD]"
             style={{ transform: "scaleX(0)" }}
           />
         </div>

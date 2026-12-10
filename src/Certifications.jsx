@@ -51,13 +51,7 @@ const trackGlow = (e) => {
 
 export default function Certifications() {
   return (
-    <section id="certifications" className="relative py-20 md:py-24 px-4 bg-slate-50 dark:bg-black overflow-hidden">
-      {/* Background glows */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/4 right-1/4 w-80 h-80 bg-pink-600 rounded-full blur-[140px] opacity-10" />
-        <div className="absolute bottom-1/4 left-1/4 w-80 h-80 bg-blue-600 rounded-full blur-[140px] opacity-10" />
-      </div>
-
+    <section id="certifications" className="relative py-20 md:py-24 px-4 bg-[#F5F3EF] dark:bg-[#1D1B18] overflow-hidden">
       <div className="relative z-10 max-w-5xl mx-auto">
         {/* Section Header */}
         <motion.div
@@ -68,12 +62,12 @@ export default function Certifications() {
           viewport={{ once: true }}
         >
           <div className="flex items-center space-x-3 mb-3">
-            <Award className="text-pink-600 dark:text-pink-400 w-7 h-7 md:w-8 md:h-8 flex-shrink-0" />
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-wide text-slate-900 dark:text-white">
+            <Award className="text-[#1D1B18] dark:text-[#E5E3DD] w-7 h-7 md:w-8 md:h-8 flex-shrink-0" />
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-wide bg-gradient-to-r from-[#8A847A] via-[#1D1B18] to-[#6E685F] dark:from-[#8F897F] dark:via-[#FFFFFF] dark:to-[#756F66] bg-clip-text text-transparent">
               Certifications
             </h2>
           </div>
-          <p className="text-slate-600 dark:text-gray-400 max-w-xl">
+          <p className="text-[#1D1B18]/70 dark:text-[#B8B2A8] max-w-xl">
             Courses and programs I've completed to keep sharpening my skills.
           </p>
         </motion.div>
@@ -88,7 +82,7 @@ export default function Certifications() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.5, delay: (index % 2) * 0.1 }}
-              className="group relative rounded-3xl p-px bg-slate-900/10 dark:bg-white/10 shadow-lg hover:shadow-2xl transition-shadow duration-500"
+              className="group relative rounded-3xl p-px bg-[#1D1B18]/12 dark:bg-[#E5E3DD]/15 shadow-[0_12px_32px_-8px_rgba(29,27,24,0.08)] dark:shadow-[0_16px_40px_-10px_rgba(0,0,0,0.65)] hover:shadow-2xl transition-shadow duration-500"
             >
               {/* 1px border glow in the certificate's colour, under the mouse */}
               <div
@@ -99,7 +93,7 @@ export default function Certifications() {
               />
 
               {/* Card body */}
-              <div className="relative h-full flex flex-col rounded-[calc(1.5rem-1px)] bg-white dark:bg-[#0a0a0a] p-6 overflow-hidden">
+              <div className="relative h-full flex flex-col rounded-[calc(1.5rem-1px)] bg-gradient-to-b from-[#FFFFFF] to-[#EAE6DF] dark:from-[#26231F] dark:to-[#1D1B18] shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] p-6 overflow-hidden">
                 {/* Spotlight inside the card */}
                 <div
                   className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
@@ -110,7 +104,7 @@ export default function Certifications() {
                 {/* Faint award watermark */}
                 <Award
                   aria-hidden="true"
-                  className="absolute -bottom-6 -right-6 w-32 h-32 text-slate-900/[0.04] dark:text-white/[0.04] rotate-12 pointer-events-none"
+                  className="absolute -bottom-6 -right-6 w-32 h-32 text-[#1D1B18]/[0.04] dark:text-[#E5E3DD]/[0.05] rotate-12 pointer-events-none"
                 />
 
                 <div className="relative flex items-start gap-4 mb-6">
@@ -125,18 +119,18 @@ export default function Certifications() {
                   </div>
 
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-gray-500 mb-1">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#6E685F] dark:text-[#8F897F] mb-1">
                       {cert.provider}
                     </p>
-                    <h3 className="text-lg md:text-xl font-bold leading-snug text-slate-900 dark:text-white">
+                    <h3 className="text-lg md:text-xl font-bold leading-snug text-[#1D1B18] dark:text-[#F5F3EF]">
                       {cert.title}
                     </h3>
                   </div>
                 </div>
 
                 {/* Footer: file type + view button */}
-                <div className="relative mt-auto pt-4 flex items-center justify-between gap-3 border-t border-slate-900/10 dark:border-white/10">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-gray-500">
+                <div className="relative mt-auto pt-4 flex items-center justify-between gap-3 border-t border-[#1D1B18]/10 dark:border-[#E5E3DD]/12">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6E685F] dark:text-[#8F897F]">
                     <FileText size={14} /> PDF certificate
                   </span>
                   <a
@@ -144,7 +138,7 @@ export default function Certifications() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`View ${cert.title} certificate`}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold text-slate-700 dark:text-gray-200 bg-slate-100 dark:bg-white/5 border border-slate-900/10 dark:border-white/10 hover:text-white hover:border-transparent hover:bg-gradient-to-r hover:from-blue-600 hover:to-purple-600 hover:-translate-y-0.5 active:scale-95 transition-all duration-300"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold text-[#1D1B18] dark:text-[#E5E3DD] bg-[#F5F3EF] dark:bg-[#1D1B18]/80 border border-[#1D1B18]/12 dark:border-[#E5E3DD]/15 hover:text-white hover:border-transparent hover:bg-[#E05260] hover:-translate-y-0.5 active:scale-95 transition-all duration-300"
                   >
                     View
                     <ArrowUpRight size={16} />

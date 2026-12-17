@@ -8,7 +8,7 @@ import { ThemeContext } from './useTheme.js';
 // in sync with that class and switches it when the toggle is clicked.
 
 // Matches the page background of each theme (used for the mobile browser bar)
-const THEME_COLORS = { dark: '#000000', light: '#f8fafc' };
+const THEME_COLORS = { dark: '#1D1B18', light: '#F5F3EF' };
 
 const getInitialTheme = () =>
   document.documentElement.classList.contains('dark') ? 'dark' : 'light';
@@ -83,4 +83,3 @@ export function ThemeProvider({ children }) {
     </ThemeContext.Provider>
   );
 }
-

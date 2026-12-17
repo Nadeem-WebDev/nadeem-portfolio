@@ -141,7 +141,7 @@ export default function Hero() {
                 (lower = more space above the head, higher = more of the shirt). */}
             <div className="absolute inset-[10px] rounded-full overflow-hidden">
               <img
-                src="/pfp.png"
+                src="/pfp.jpg"
                 alt="Sk Nadeem Ahammad"
                 className="w-full h-full object-cover object-[center_26%] hover:scale-105 transition-transform duration-700 ease-out"
               />

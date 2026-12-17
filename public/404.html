@@ -65,14 +65,15 @@
 
       body {
         min-height: 100vh;
+        min-height: 100dvh;
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 24px 16px;
+        padding: 16px;
         background: var(--page);
         color: var(--text);
         font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-        overflow-x: hidden; /* vertical scroll stays on for short screens */
+        overflow-x: hidden; /* vertical scroll stays on for very short screens */
         position: relative;
       }
 
@@ -98,9 +99,9 @@
         position: relative;
         width: 100%;
         max-width: 620px;
-        padding: 44px 28px;
+        padding: clamp(20px, 3vh, 30px) clamp(18px, 3vw, 28px);
         text-align: center;
-        border-radius: 28px;
+        border-radius: 24px;
         background: var(--card-bg);
         border: 1px solid var(--border);
         box-shadow: var(--card-inset), var(--card-shadow);
@@ -113,10 +114,10 @@
 
       /* Big "404" with a light sweeping across glowy silver text (same effect as .name-shine) */
       .code {
-        font-size: clamp(84px, 20vw, 136px);
+        font-size: clamp(60px, 10.5vh, 94px);
         font-weight: 900;
         line-height: 1;
-        letter-spacing: -4px;
+        letter-spacing: -3px;
         background-image:
           linear-gradient(110deg, transparent 36%, var(--shine) 50%, transparent 64%),
           var(--code-grad);
@@ -134,23 +135,24 @@
       }
 
       h1 {
-        margin-top: 12px;
-        font-size: clamp(24px, 5vw, 32px);
+        margin-top: 6px;
+        font-size: clamp(20px, 3vh, 26px);
         font-weight: 800;
       }
 
       p {
-        margin: 12px auto 0;
-        max-width: 420px;
+        margin: 6px auto 0;
+        max-width: 460px;
+        font-size: 14.5px;
         color: var(--muted);
-        line-height: 1.6;
+        line-height: 1.5;
       }
 
       .actions {
-        margin-top: 32px;
+        margin-top: clamp(14px, 2.2vh, 20px);
         display: flex;
         flex-wrap: wrap;
-        gap: 12px;
+        gap: 10px;
         justify-content: center;
       }
 
@@ -158,10 +160,10 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        padding: 12px 24px;
+        padding: 10px 20px;
         border-radius: 999px;
         font-weight: 600;
-        font-size: 15px;
+        font-size: 14px;
         text-decoration: none;
         transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
       }
@@ -185,8 +187,8 @@
       .btn.secondary:hover { border-color: rgba(224, 82, 96, 0.7); }
 
       .contact {
-        margin-top: 24px;
-        font-size: 14px;
+        margin-top: clamp(12px, 2vh, 16px);
+        font-size: 13px;
         color: var(--muted);
       }
       .contact a { color: #E05260; text-decoration: none; font-weight: 600; }
@@ -194,9 +196,9 @@
 
       /* ---------- Fake terminal: a little debugging session ---------- */
       .term {
-        margin: 24px auto 0;
+        margin: clamp(14px, 2.2vh, 18px) auto 0;
         text-align: left;
-        border-radius: 16px;
+        border-radius: 14px;
         overflow: hidden;
         background: #161412; /* terminals stay dark charcoal in both themes */
         border: 1px solid rgba(229, 227, 221, 0.14);
@@ -206,11 +208,11 @@
         display: flex;
         align-items: center;
         gap: 6px;
-        padding: 10px 14px;
+        padding: 8px 14px;
         background: rgba(229, 227, 221, 0.05);
         border-bottom: 1px solid rgba(229, 227, 221, 0.08);
       }
-      .term-bar i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+      .term-bar i { width: 9px; height: 9px; border-radius: 50%; display: block; }
       .term-bar i:nth-child(1) { background: #ef4444; }
       .term-bar i:nth-child(2) { background: #f59e0b; }
       .term-bar i:nth-child(3) { background: #22c55e; }
@@ -221,16 +223,16 @@
         font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
       }
       .term-body {
-        padding: 14px 16px 16px;
-        min-height: 168px; /* room for every line, so the card doesn't jump while typing */
+        padding: 10px 14px 12px;
+        min-height: 138px; /* room for every line, so the card doesn't jump while typing */
         font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
-        font-size: 13px;
+        font-size: 12.5px;
         font-variant-ligatures: none; /* stop coding fonts turning "->" into arrows */
-        line-height: 1.7;
+        line-height: 1.52;
         color: #E5E3DD;
       }
       @media (max-width: 480px) {
-        .term-body { font-size: 12px; min-height: 0; }
+        .term-body { font-size: 11.5px; min-height: 0; }
       }
       .term-body div { white-space: pre-wrap; word-break: break-word; }
       .term-body .cmd::before { content: '$ '; color: #E05260; }
@@ -239,8 +241,8 @@
       .term-body .dim { color: #B8B2A8; }
       .caret {
         display: inline-block;
-        width: 8px;
-        height: 15px;
+        width: 7px;
+        height: 14px;
         margin-left: 2px;
         vertical-align: -2px;
         background: #E05260;
@@ -250,13 +252,13 @@
 
       /* ---------- Excuse generator ---------- */
       .excuse {
-        margin-top: 20px;
+        margin-top: clamp(12px, 2vh, 16px);
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: center;
-        gap: 10px;
-        font-size: 14px;
+        gap: 8px;
+        font-size: 13.5px;
         color: var(--muted);
       }
       .excuse q {
@@ -266,10 +268,10 @@
       }
       .excuse button {
         font: inherit;
-        font-size: 13px;
+        font-size: 12.5px;
         font-weight: 600;
         cursor: pointer;
-        padding: 6px 12px;
+        padding: 5px 11px;
         border-radius: 999px;
         color: var(--text);
         background: var(--btn-bg);
@@ -317,12 +319,12 @@
       <div class="actions">
         <a class="btn primary" href="/">
           <!-- house icon -->
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
           Back to Home
         </a>
         <a class="btn secondary" href="/#projects">
           <!-- code icon -->
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
           View Projects
         </a>
       </div>

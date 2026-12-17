@@ -9,7 +9,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Page not found | Sk Nadeem Ahammad</title>
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#1D1B18" />
     <link rel="icon" type="image/png" href="/favicon.png" />
 
     <!-- Use the visitor's saved light/dark choice from the main site -->
@@ -17,7 +17,7 @@
       try {
         if (localStorage.getItem('theme') === 'light') {
           document.documentElement.classList.remove('dark');
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f8fafc');
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#F5F3EF');
         }
       } catch (e) {}
     </script>
@@ -33,21 +33,32 @@
       }
 
       :root {
-        --page: #f8fafc;
-        --text: #0f172a;
-        --muted: #475569;
-        --card: rgba(255, 255, 255, 0.75);
-        --border: rgba(15, 23, 42, 0.1);
-        --hex: rgba(15, 23, 42, 0.07);
-        --shine: rgba(255, 255, 255, 0.9);
+        --page: #F5F3EF;
+        --text: #1D1B18;
+        --muted: #6E685F;
+        --card-bg: linear-gradient(to bottom, #FFFFFF, #EAE6DF);
+        --card-inset: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        --card-shadow: 0 20px 50px -16px rgba(29, 27, 24, 0.14);
+        --btn-bg: linear-gradient(to bottom, rgba(255, 255, 255, 0.95), rgba(230, 227, 220, 0.85));
+        --border: rgba(29, 27, 24, 0.12);
+        --hex: rgba(29, 27, 24, 0.065);
+        --wash: rgba(184, 178, 168, 0.3);
+        --shine: rgba(255, 255, 255, 0.95);
+        --code-grad: linear-gradient(to right, #8A847A 0%, #1D1B18 45%, #6E685F 100%);
       }
       .dark {
-        --page: #000000;
-        --text: #ffffff;
-        --muted: #9ca3af;
-        --card: rgba(255, 255, 255, 0.04);
-        --border: rgba(255, 255, 255, 0.1);
-        --hex: rgba(255, 255, 255, 0.05);
+        --page: #1D1B18;
+        --text: #F5F3EF;
+        --muted: #B8B2A8;
+        --card-bg: linear-gradient(to bottom, #26231F, #1D1B18);
+        --card-inset: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        --card-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.7);
+        --btn-bg: linear-gradient(to bottom, rgba(229, 227, 221, 0.16), rgba(29, 27, 24, 0.7));
+        --border: rgba(229, 227, 221, 0.15);
+        --hex: rgba(184, 178, 168, 0.065);
+        --wash: rgba(229, 227, 221, 0.07);
+        --shine: rgba(255, 255, 255, 1);
+        --code-grad: linear-gradient(to right, #8F897F 0%, #FFFFFF 45%, #756F66 100%);
       }
 
       * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -61,8 +72,16 @@
         background: var(--page);
         color: var(--text);
         font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-        overflow-x: hidden; /* the glows may poke out sideways; vertical scroll stays on for short screens */
+        overflow-x: hidden; /* vertical scroll stays on for short screens */
         position: relative;
+      }
+
+      /* Subtle glowy silver corner wash matching Hero.jsx */
+      .wash {
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(to bottom right, var(--wash), var(--page) 55%, var(--page));
+        pointer-events: none;
       }
 
       /* Faint hexagon grid, drawn with an SVG pattern so it can use the theme colour */
@@ -75,24 +94,6 @@
         pointer-events: none;
       }
 
-      /* Soft glows */
-      .glow {
-        position: fixed;
-        width: 420px;
-        height: 420px;
-        border-radius: 50%;
-        filter: blur(120px);
-        opacity: 0.25;
-        pointer-events: none;
-        animation: float 9s ease-in-out infinite;
-      }
-      .glow.blue { background: #3b82f6; top: 10%; left: 15%; }
-      .glow.purple { background: #a855f7; bottom: 5%; right: 12%; animation-delay: -4s; }
-      @keyframes float {
-        0%, 100% { transform: translate(0, 0); }
-        50% { transform: translate(30px, -25px); }
-      }
-
       .card {
         position: relative;
         width: 100%;
@@ -100,11 +101,9 @@
         padding: 44px 28px;
         text-align: center;
         border-radius: 28px;
-        background: var(--card);
+        background: var(--card-bg);
         border: 1px solid var(--border);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        box-shadow: 0 25px 60px -20px rgba(59, 130, 246, 0.25);
+        box-shadow: var(--card-inset), var(--card-shadow);
         animation: rise 0.7s ease-out both;
       }
       @keyframes rise {
@@ -112,15 +111,15 @@
         to { opacity: 1; transform: none; }
       }
 
-      /* Big "404" with a light sweeping across the gradient (same effect as the name on the home page) */
+      /* Big "404" with a light sweeping across glowy silver text (same effect as .name-shine) */
       .code {
         font-size: clamp(84px, 20vw, 136px);
         font-weight: 900;
         line-height: 1;
         letter-spacing: -4px;
         background-image:
-          linear-gradient(110deg, transparent 35%, var(--shine) 50%, transparent 65%),
-          linear-gradient(to right, #60a5fa, #a855f7, #ec4899);
+          linear-gradient(110deg, transparent 36%, var(--shine) 50%, transparent 64%),
+          var(--code-grad);
         background-size: 250% 100%, 100% 100%;
         background-repeat: no-repeat;
         background-position: 150% 0, 0 0;
@@ -142,7 +141,7 @@
 
       p {
         margin: 12px auto 0;
-        max-width: 380px;
+        max-width: 420px;
         color: var(--muted);
         line-height: 1.6;
       }
@@ -164,29 +163,34 @@
         font-weight: 600;
         font-size: 15px;
         text-decoration: none;
-        transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
       }
       .btn:hover { transform: translateY(-2px); }
       .btn:active { transform: scale(0.96); }
       .btn.primary {
         color: #fff;
-        background: linear-gradient(to right, #2563eb, #9333ea);
-        box-shadow: 0 8px 20px -6px rgba(99, 102, 241, 0.6);
+        background: #E05260;
+        box-shadow: 0 8px 20px -6px rgba(224, 82, 96, 0.35);
+      }
+      .btn.primary:hover {
+        background: #E96D79;
+        box-shadow: 0 10px 24px -6px rgba(224, 82, 96, 0.5);
       }
       .btn.secondary {
         color: var(--text);
-        background: var(--card);
+        background: var(--btn-bg);
         border: 1px solid var(--border);
+        box-shadow: var(--card-inset);
       }
-      .btn.secondary:hover { border-color: rgba(59, 130, 246, 0.5); }
+      .btn.secondary:hover { border-color: rgba(224, 82, 96, 0.7); }
 
       .contact {
         margin-top: 24px;
         font-size: 14px;
         color: var(--muted);
       }
-      .contact a { color: #3b82f6; text-decoration: none; font-weight: 600; }
-      .contact a:hover { text-decoration: underline; }
+      .contact a { color: #E05260; text-decoration: none; font-weight: 600; }
+      .contact a:hover { color: #E96D79; text-decoration: underline; }
 
       /* ---------- Fake terminal: a little debugging session ---------- */
       .term {
@@ -194,17 +198,17 @@
         text-align: left;
         border-radius: 16px;
         overflow: hidden;
-        background: #0b1020; /* terminals are dark in both themes */
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.6);
+        background: #161412; /* terminals stay dark charcoal in both themes */
+        border: 1px solid rgba(229, 227, 221, 0.14);
+        box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.65);
       }
       .term-bar {
         display: flex;
         align-items: center;
         gap: 6px;
         padding: 10px 14px;
-        background: rgba(255, 255, 255, 0.04);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        background: rgba(229, 227, 221, 0.05);
+        border-bottom: 1px solid rgba(229, 227, 221, 0.08);
       }
       .term-bar i { width: 10px; height: 10px; border-radius: 50%; display: block; }
       .term-bar i:nth-child(1) { background: #ef4444; }
@@ -213,7 +217,7 @@
       .term-bar span {
         margin-left: 8px;
         font-size: 12px;
-        color: #64748b;
+        color: #8F897F;
         font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
       }
       .term-body {
@@ -223,23 +227,23 @@
         font-size: 13px;
         font-variant-ligatures: none; /* stop coding fonts turning "->" into arrows */
         line-height: 1.7;
-        color: #cbd5e1;
+        color: #E5E3DD;
       }
       @media (max-width: 480px) {
         .term-body { font-size: 12px; min-height: 0; }
       }
       .term-body div { white-space: pre-wrap; word-break: break-word; }
-      .term-body .cmd::before { content: '$ '; color: #a78bfa; }
-      .term-body .err { color: #f87171; }
+      .term-body .cmd::before { content: '$ '; color: #E05260; }
+      .term-body .err { color: #F4959E; }
       .term-body .ok { color: #34d399; }
-      .term-body .dim { color: #94a3b8; }
+      .term-body .dim { color: #B8B2A8; }
       .caret {
         display: inline-block;
         width: 8px;
         height: 15px;
         margin-left: 2px;
         vertical-align: -2px;
-        background: #a78bfa;
+        background: #E05260;
         animation: blink 1s steps(1) infinite;
       }
       @keyframes blink { 50% { opacity: 0; } }
@@ -268,20 +272,22 @@
         padding: 6px 12px;
         border-radius: 999px;
         color: var(--text);
-        background: var(--card);
+        background: var(--btn-bg);
         border: 1px solid var(--border);
+        box-shadow: var(--card-inset);
         transition: border-color 0.2s ease, transform 0.2s ease;
       }
-      .excuse button:hover { border-color: rgba(168, 85, 247, 0.6); transform: rotate(-3deg); }
+      .excuse button:hover { border-color: rgba(224, 82, 96, 0.65); transform: rotate(-3deg); }
       .excuse button:active { transform: scale(0.94); }
 
       @media (prefers-reduced-motion: reduce) {
-        .glow, .card, .code, .caret { animation: none; }
+        .card, .code, .caret { animation: none; }
         .code { background-position: -50% 0, 0 0; }
       }
     </style>
   </head>
   <body>
+    <div class="wash" aria-hidden="true"></div>
     <svg class="hex" aria-hidden="true">
       <defs>
         <pattern id="hex" width="60" height="103.92" patternUnits="userSpaceOnUse">
@@ -290,8 +296,6 @@
       </defs>
       <rect width="100%" height="100%" fill="url(#hex)" />
     </svg>
-    <div class="glow blue"></div>
-    <div class="glow purple"></div>
 
     <main class="card">
       <div class="code">404</div>
@@ -409,7 +413,7 @@
       // A little something for anyone who opens the developer tools here
       console.log(
         '%cLooking for bugs? You found one.%c\nThis page doesn\'t exist, but my portfolio does: ' + window.location.origin,
-        'font-size:16px;font-weight:bold;color:#a855f7',
+        'font-size:16px;font-weight:bold;color:#E05260',
         'color:inherit'
       );
     </script>

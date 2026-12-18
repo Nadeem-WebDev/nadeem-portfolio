@@ -12,9 +12,8 @@ const skillGroups = [
     title: "Languages",
     icon: Laptop,
     gradient: "from-pink-500 to-purple-500",
-    // Colour used for the frosted ambient tint, tile glow and border on hover
+    // Colour used for the tile glow and border on hover
     glow: "rgba(236,72,153,0.35)",
-    ambientGlow: "rgba(236,72,153,0.22)",
     hoverBorder: "hover:border-pink-500/50",
     hoverShadow: "hover:shadow-pink-500/20",
     skills: [
@@ -30,7 +29,6 @@ const skillGroups = [
     icon: Database,
     gradient: "from-emerald-400 to-green-500",
     glow: "rgba(16,185,129,0.35)",
-    ambientGlow: "rgba(16,185,129,0.22)",
     hoverBorder: "hover:border-emerald-500/50",
     hoverShadow: "hover:shadow-emerald-500/20",
     skills: [
@@ -47,7 +45,6 @@ const skillGroups = [
     icon: Globe,
     gradient: "from-blue-500 to-teal-400",
     glow: "rgba(59,130,246,0.35)",
-    ambientGlow: "rgba(59,130,246,0.22)",
     hoverBorder: "hover:border-blue-500/50",
     hoverShadow: "hover:shadow-blue-500/20",
     skills: [
@@ -68,7 +65,6 @@ const skillGroups = [
     icon: Wrench,
     gradient: "from-amber-400 to-pink-500",
     glow: "rgba(245,158,11,0.35)",
-    ambientGlow: "rgba(245,158,11,0.22)",
     hoverBorder: "hover:border-amber-500/50",
     hoverShadow: "hover:shadow-amber-500/20",
     skills: [
@@ -132,7 +128,7 @@ export default function Skills() {
           </p>
         </motion.div>
 
-        {/* Category cards (frosted glassmorphism preserving each category's unique colours) */}
+        {/* Category cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {skillGroups.map((group, groupIndex) => (
             <motion.div
@@ -142,14 +138,8 @@ export default function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: groupIndex * 0.1 }}
               viewport={{ once: true, amount: 0.2 }}
-              className="group/card relative isolate rounded-3xl p-px bg-[#1D1B18]/12 dark:bg-white/15 shadow-[0_12px_32px_-8px_rgba(29,27,24,0.08)] dark:shadow-[0_16px_40px_-10px_rgba(0,0,0,0.65)]"
+              className="group/card relative rounded-3xl p-px bg-[#1D1B18]/12 dark:bg-[#E5E3DD]/15 shadow-[0_12px_32px_-8px_rgba(29,27,24,0.08)] dark:shadow-[0_16px_40px_-10px_rgba(0,0,0,0.65)]"
             >
-              {/* Soft ambient category glow behind the frosted glass so backdrop-blur refracts colour */}
-              <div
-                aria-hidden="true"
-                className={`-z-10 pointer-events-none absolute -top-6 -left-6 w-44 h-44 rounded-full bg-gradient-to-br ${group.gradient} opacity-[0.14] dark:opacity-[0.18] blur-3xl`}
-              />
-
               {/* 1px border glow under the mouse (light & dark) */}
               <div
                 className="dark:hidden absolute inset-0 rounded-3xl opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 pointer-events-none"
@@ -166,17 +156,9 @@ export default function Skills() {
                 }}
               />
 
-              {/* Frosted glass card body */}
-              <div className="relative h-full p-6 rounded-[calc(1.5rem-1px)] backdrop-blur-xl bg-gradient-to-br from-white/75 via-white/50 to-white/25 dark:from-white/[0.10] dark:via-white/[0.045] dark:to-white/[0.015] shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] overflow-hidden">
-                {/* Subtle category-tinted corner sheen inside the glass */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 opacity-60 dark:opacity-75"
-                  style={{
-                    background: `radial-gradient(280px circle at 12% 10%, ${group.ambientGlow}, transparent 65%)`,
-                  }}
-                />
-
+              {/* Card body (same opaque metallic-charcoal/cream surface as About, Experience & Education
+                  so the 1px border glow never bleeds through) */}
+              <div className="relative h-full p-6 rounded-[calc(1.5rem-1px)] bg-gradient-to-b from-[#FFFFFF] to-[#EAE6DF] dark:from-[#26231F] dark:to-[#1D1B18] shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] overflow-hidden">
                 {/* Gradient line along the top edge that fades out at both ends,
                     with a soft blurred glow of the same colours underneath */}
                 <div className="absolute top-0 inset-x-0 h-6 pointer-events-none" style={fadeEnds}>
@@ -185,8 +167,8 @@ export default function Skills() {
                 </div>
 
                 {/* Card header */}
-                <div className="relative flex items-center gap-3 mb-6">
-                  <div className={`p-2.5 rounded-xl bg-gradient-to-br ${group.gradient} shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_18px_-4px_rgba(0,0,0,0.35)]`}>
+                <div className="flex items-center gap-3 mb-6">
+                  <div className={`p-2.5 rounded-xl bg-gradient-to-br ${group.gradient} shadow-lg`}>
                     <group.icon size={22} className="text-white" />
                   </div>
                   <h3 className="text-xl font-bold text-[#1D1B18] dark:text-[#F5F3EF]">
@@ -194,9 +176,9 @@ export default function Skills() {
                   </h3>
                 </div>
 
-                {/* Frosted glass skill tiles */}
+                {/* Skill tiles (frosted glassmorphism matching About, Experience & Education) */}
                 <motion.div
-                  className="relative grid grid-cols-3 sm:grid-cols-5 gap-3"
+                  className="grid grid-cols-3 sm:grid-cols-5 gap-3"
                   variants={tileList}
                   initial="hidden"
                   whileInView="visible"
@@ -209,7 +191,7 @@ export default function Skills() {
                       // The lift is done by framer-motion (not a Tailwind class) because
                       // framer-motion controls this element's transform for the entrance animation
                       whileHover={{ y: -4 }}
-                      className={`group relative flex flex-col items-center justify-center gap-2 p-3 rounded-2xl backdrop-blur-md bg-gradient-to-br from-white/80 via-white/50 to-white/25 dark:from-white/[0.12] dark:via-white/[0.05] dark:to-white/[0.02] border border-[#1D1B18]/12 dark:border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_4px_12px_-4px_rgba(29,27,24,0.08)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_6px_16px_-4px_rgba(0,0,0,0.45)] ${group.hoverBorder} ${group.hoverShadow} hover:shadow-lg transition-[box-shadow,border-color] duration-300 overflow-hidden`}
+                      className={`group relative flex flex-col items-center justify-center gap-2 p-3 rounded-2xl backdrop-blur-md bg-gradient-to-br from-white/80 via-white/50 to-white/25 dark:from-white/[0.13] dark:via-white/[0.06] dark:to-white/[0.02] border border-[#1D1B18]/12 dark:border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_4px_12px_-4px_rgba(29,27,24,0.08)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_6px_16px_-4px_rgba(0,0,0,0.45)] ${group.hoverBorder} ${group.hoverShadow} hover:shadow-lg transition-[box-shadow,border-color] duration-300 overflow-hidden`}
                     >
                       {/* Glow in the category colour, shown on hover */}
                       <div
@@ -222,7 +204,7 @@ export default function Skills() {
                         loading="lazy"
                         className={`relative w-9 h-9 object-contain group-hover:scale-110 transition-transform duration-300 ${skill.logoClass || ""}`}
                       />
-                      <span className="relative text-xs font-medium text-center leading-tight text-[#1D1B18]/80 dark:text-[#E5E3DD]/90 group-hover:text-[#1D1B18] dark:group-hover:text-white transition-colors">
+                      <span className="relative text-xs font-medium text-center leading-tight text-[#1D1B18]/85 dark:text-[#E5E3DD] group-hover:text-[#1D1B18] dark:group-hover:text-white transition-colors">
                         {skill.name}
                       </span>
                     </motion.div>
